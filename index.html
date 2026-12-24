@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ps" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b45">
+  <title>زما بازار افغانستان</title>
+  <style>
+    :root{--green:#176b45;--bg:#f4f7f5;--ink:#17231d;--muted:#66736c;--line:#e1e9e4}
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink)}
+    header{background:var(--green);color:white;padding:22px 16px 26px}
+    .wrap{max-width:760px;margin:auto;padding:0 14px}
+    h1{font-size:25px;margin:0 0 5px} header p{margin:0 0 17px;color:#e3f2e9}
+    input,select,textarea,button{font:inherit}
+    .search{width:100%;border:0;border-radius:12px;padding:13px;background:white;color:#17231d}
+    main{padding:18px 0 40px}
+    h2{font-size:18px;margin:18px 0 12px}
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .cat{border:1px solid var(--line);background:white;border-radius:12px;padding:13px 7px;text-align:center;font-size:14px}
+    .cat span{display:block;font-size:25px;margin-bottom:5px}
+    .actions{display:flex;gap:9px;margin:17px 0}
+    button{border:0;border-radius:10px;padding:12px 14px;background:var(--green);color:white;font-weight:650;cursor:pointer}
+    button.secondary{background:white;color:var(--green);border:1px solid var(--green)}
+    .listings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .item{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+    .photo{height:112px;background:#e8f0eb;display:grid;place-items:center;font-size:40px}
+    .details{padding:10px}.details strong{display:block;font-size:15px}.price{color:var(--green);font-weight:750;margin:5px 0}.city{font-size:12px;color:var(--muted)}
+    .formbox{display:none;background:white;border:1px solid var(--line);padding:14px;border-radius:14px;margin:14px 0}
+    .formbox.show{display:block}.formbox label{display:block;font-size:13px;margin:10px 0 5px}
+    .formbox input,.formbox select,.formbox textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff}
+    .formbox button{margin-top:12px;width:100%}
+    .note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:18px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+    @media(min-width:600px){.listings{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:140px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>زما بازار 🇦🇫</h1>
+    <p>زما بازار، ستا د پېر او پلور ځای</p>
+    <input id="search" class="search" type="search" placeholder="څه شی لټوې؟ لکه موبایل، موټر، کور..." aria-label="لټون">
+  </div>
+</header>
+<main class="wrap">
+  <h2>د توکو برخې</h2>
+  <section class="categories" aria-label="کتګورۍ">
+    <div class="cat"><span>📱</span>موبایلونه</div>
+    <div class="cat"><span>🚗</span>موټرونه</div>
+    <div class="cat"><span>🏠</span>کورونه</div>
+    <div class="cat"><span>👕</span>جامې</div>
+    <div class="cat"><span>🪑</span>فرنیچر</div>
+    <div class="cat"><span>⚙️</span>نور توکي</div>
+  </section>
+  <div class="actions">
+    <button id="showForm">＋ اعلان خپور کړه</button>
+    <button class="secondary" id="reset">نمونوي اعلانونه</button>
+  </div>
+  <section class="formbox" id="formBox">
+    <h2 style="margin-top:0">نوی اعلان</h2>
+    <form id="listingForm">
+      <label for="title">د توکي نوم</label><input id="title" required maxlength="70" placeholder="مثلاً: سامسونګ موبایل">
+      <label for="price">بیه (افغانۍ)</label><input id="price" required type="number" min="0" placeholder="مثلاً: ۸۰۰۰">
+      <label for="city">ښار</label>
+      <select id="city"><option>کابل</option><option>هرات</option><option>کندهار</option><option>مزار شریف</option><option>جلال آباد</option><option>بل ښار</option></select>
+      <label for="phone">د اړیکې شمېره</label><input id="phone" required inputmode="tel" placeholder="د هېواد کوډ سره، لکه +93...">
+      <label for="desc">لنډ معلومات</label><textarea id="desc" rows="2" maxlength="240" placeholder="د توکي حالت او نور معلومات"></textarea>
+      <button type="submit">اعلان ثبت کړه</button>
+    </form>
+  </section>
+  <h2>وروستي اعلانونه</h2>
+  <section class="listings" id="listings"></section>
+  <p class="note">یادونه: دا لومړنۍ ازمایښتي نسخه ده. اعلانونه یوازې په همدې وسیله کې ساتل کېږي؛ تر هغه چې ګډ ډیټابېس ورسره ونښلوو، نور خلک به ستا اعلانونه ونه ویني. د واقعي خپرولو مخکې به د کاروونکو خوندیتوب او د اعلانونو د څارنې برخه هم ورزیاته کړو.</p>
+</main>
+<footer>© زما بازار افغانستان</footer>
+<script>
+const seed = [
+ {title:"سامسنګ موبایل",price:"۸۰۰۰",city:"کابل",phone:"+93000000000",desc:"د نمونې اعلان",emoji:"📱"},
+ {title:"د کور فرنیچر",price:"۱۵۰۰۰",city:"هرات",phone:"+93000000000",desc:"د نمونې اعلان",emoji:"🪑"},
+ {title:"کارول شوی موټر",price:"۴۵۰۰۰۰",city:"کندهار",phone:"+93000000000",desc:"د نمونې اعلان",emoji:"🚗"}
+];
+let items = JSON.parse(localStorage.getItem("zmaBazarItems") || "null") || seed;
+const box=document.getElementById("listings");
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ box.innerHTML="";
+ items.filter(x=>(x.title+" "+x.city+" "+(x.desc||"")).toLowerCase().includes(q)).forEach(x=>{
+  const card=document.createElement("article");card.className="item";
+  const photo=document.createElement("div");photo.className="photo";photo.textContent=x.emoji||"📦";
+  const details=document.createElement("div");details.className="details";
+  const title=document.createElement("strong");title.textContent=x.title;
+  const price=document.createElement("div");price.className="price";price.textContent=x.price+" افغانۍ";
+  const city=document.createElement("div");city.className="city";city.textContent="📍 "+x.city;
+  const link=document.createElement("a");link.href="https://wa.me/"+(x.phone||"").replace(/\D/g,"");link.target="_blank";link.rel="noopener";link.textContent="له پلورونکي سره اړیکه";link.style.cssText="display:inline-block;margin-top:9px;color:#176b45;font-size:13px";
+  details.append(title,price,city,link);card.append(photo,details);box.append(card);
+ });
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("showForm").onclick=()=>document.getElementById("formBox").classList.toggle("show");
+document.getElementById("reset").onclick=()=>{items=seed;localStorage.setItem("zmaBazarItems",JSON.stringify(items));render()};
+document.getElementById("listingForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const phone=document.getElementById("phone").value.trim();
+ items.unshift({title:document.getElementById("title").value.trim(),price:Number(document.getElementById("price").value).toLocaleString("fa-AF"),city:document.getElementById("city").value,phone,desc:document.getElementById("desc").value,emoji:"📦"});
+ localStorage.setItem("zmaBazarItems",JSON.stringify(items));e.target.reset();document.getElementById("formBox").classList.remove("show");render();
+});
+render();
+</script>
+</body>
+</html>
